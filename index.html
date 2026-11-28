@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#278bd6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Электробезопасность">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Электробезопасность — подготовка</title>
+<style>
+:root{--blue:#278bd6;--blue2:#56a9e8;--ink:#17212b;--muted:#66727d;--bg:#f2f5f8;--green:#279568;--red:#d85b5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#2186d0,#54ace8);color:white;padding:calc(18px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 22px 22px;box-shadow:0 4px 14px #1c6fa522}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:19px;font-weight:750}.sub{opacity:.9;font-size:13px;margin-top:5px}
+main{max-width:680px;margin:auto;padding:18px 16px 36px}.hero{background:white;border-radius:18px;padding:18px;margin-top:16px;box-shadow:0 3px 14px #1c38500c}
+h1{font-size:23px;margin:0 0 7px}.muted{color:var(--muted);line-height:1.45}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tile{border:0;border-radius:16px;padding:18px 14px;text-align:left;background:white;box-shadow:0 3px 12px #20304010;color:var(--ink);min-height:112px;font:inherit;cursor:pointer}
+.tile .emoji{font-size:27px;display:block;margin-bottom:12px}.tile b{display:block;font-size:16px}.tile small{display:block;color:var(--muted);margin-top:5px}
+button{font:inherit}.primary{background:var(--blue);color:white;border:0;border-radius:13px;padding:14px 18px;font-weight:700;width:100%;cursor:pointer}
+.secondary{background:#e8f3fc;color:#176ba8;border:0;border-radius:12px;padding:12px 14px;font-weight:650;cursor:pointer}
+.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}
+.card{background:white;border-radius:17px;padding:17px;margin:13px 0;box-shadow:0 3px 12px #2030400c}
+.progress{height:8px;background:#e6edf3;border-radius:10px;overflow:hidden;margin:12px 0}.bar{height:100%;background:var(--blue);width:0}
+.option{width:100%;text-align:left;background:white;border:1px solid #dce4eb;border-radius:12px;padding:14px;margin:7px 0;cursor:pointer;color:var(--ink)}
+.option.selected{border:2px solid var(--blue);background:#eff8ff}.option.correct{border:2px solid var(--green);background:#effaf5}.option.wrong{border:2px solid var(--red);background:#fff4f4}
+.pill{font-size:12px;background:#e9f4fc;color:#176ba8;padding:6px 9px;border-radius:20px}
+.hidden{display:none!important}.question{font-size:18px;font-weight:700;line-height:1.4;margin:13px 0 18px}
+footer{text-align:center;color:#8a959e;font-size:12px;padding:15px}
+.notice{background:#fff8e6;border:1px solid #f1dfaa;border-radius:12px;padding:12px;color:#6b5723;font-size:13px;line-height:1.4}
+.stat{font-size:27px;font-weight:800}.navback{background:transparent;border:0;color:white;font-size:15px;padding:4px 0;cursor:pointer}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">⚡ Электробезопасность</div><div class="sub">Подготовка к экзамену</div></div><div style="font-size:26px">🔌</div></div></header>
+<main>
+<section id="home">
+<div class="hero"><h1>Добро пожаловать!</h1><div class="muted">Тренируйся, повторяй вопросы и отслеживай свой прогресс.</div></div>
+<div class="notice" style="margin-top:14px"><b>Стартовая версия.</b> Сейчас внутри демонстрационные вопросы, а не оригинальная база приложения. Когда найдём исходные материалы, заменим их.</div>
+<div class="grid">
+<button class="tile" onclick="start('exam')"><span class="emoji">📝</span><b>Экзамен</b><small>Проверка знаний</small></button>
+<button class="tile" onclick="start('tickets')"><span class="emoji">📚</span><b>Билеты</b><small>Тренировка по вопросам</small></button>
+<button class="tile" onclick="start('marathon')"><span class="emoji">🏁</span><b>Марафон</b><small>Вопросы подряд</small></button>
+<button class="tile" onclick="showErrors()"><span class="emoji">🔁</span><b>Работа над ошибками</b><small>Повтори сложное</small></button>
+<button class="tile" onclick="showFavorites()"><span class="emoji">⭐</span><b>Избранное</b><small>Сохранённые вопросы</small></button>
+<button class="tile" onclick="showStats()"><span class="emoji">📊</span><b>Статистика</b><small>Твои результаты</small></button>
+</div>
+<div class="hero"><div class="row between"><b>Твой прогресс</b><span class="pill" id="home-count">0 ответов</span></div><div class="progress"><div class="bar" id="home-bar"></div></div><div class="muted" id="home-progress">Начни с любого режима — результаты сохранятся на этом устройстве.</div></div>
+</section>
+<section id="quiz" class="hidden">
+<div class="row between"><button class="navback" style="color:#176ba8" onclick="goHome()">← Меню</button><span class="pill" id="mode-label">Экзамен</span></div>
+<div class="card">
+<div class="row between"><b id="q-counter">Вопрос 1</b><span class="muted" id="q-score">Верно: 0</span></div>
+<div class="progress"><div class="bar" id="q-bar"></div></div>
+<div class="question" id="q-text"></div>
+<div id="options"></div>
+<div id="feedback" class="muted" style="margin:12px 0"></div>
+<div class="row"><button class="secondary" id="favorite-btn" onclick="toggleFavorite()">☆ В избранное</button><button class="primary" id="next-btn" onclick="nextQuestion()" disabled>Ответить / Далее</button></div>
+</div>
+</section>
+<section id="result" class="hidden">
+<div class="row between"><button class="navback" style="color:#176ba8" onclick="goHome()">← Меню</button><span class="pill">Результат</span></div>
+<div class="card" style="text-align:center"><div style="font-size:42px">🏆</div><h1>Тренировка завершена</h1><div class="stat" id="result-score">0 / 0</div><p class="muted" id="result-text"></p><button class="primary" onclick="start('exam')">Пройти ещё раз</button><button class="secondary" style="width:100%;margin-top:10px" onclick="goHome()">На главную</button></div>
+</section>
+<section id="other" class="hidden">
+<div class="row between"><button class="navback" style="color:#176ba8" onclick="goHome()">← Меню</button><span class="pill" id="other-label">Раздел</span></div>
+<div class="card" id="other-content"></div>
+</section>
+<footer>Версия 0.1 · Учебный тренажёр · Данные сохраняются в браузере</footer>
+</main>
+<script>
+const demo = [
+ {id:1,q:"Что необходимо сделать перед началом работ в электроустановке, если требуется снятие напряжения?",a:["Отключить установку и выполнить предусмотренные организационные и технические меры безопасности","Только надеть диэлектрические перчатки","Попросить коллегу наблюдать"],c:0,e:"Перед работой необходимо обеспечить безопасное состояние рабочего места и выполнить установленный комплекс мер."},
+ {id:2,q:"Кто допускается к самостоятельной работе в электроустановках?",a:["Любой работник после инструктажа","Работник, прошедший необходимое обучение, проверку знаний и имеющий соответствующий допуск","Только руководитель организации"],c:1,e:"Допуск зависит от подготовки, проверки знаний, группы по электробезопасности и характера выполняемой работы."},
+ {id:3,q:"Как следует поступить при обнаружении повреждения изоляции электроприбора?",a:["Продолжить работу осторожно","Самостоятельно заклеить изоляцию и продолжить работу","Прекратить использование и сообщить ответственному лицу"],c:2,e:"Повреждённое электрооборудование нельзя продолжать использовать до устранения неисправности."},
+ {id:4,q:"Для чего применяют защитное заземление?",a:["Для уменьшения массы оборудования","Для снижения опасности поражения электрическим током при повреждении изоляции","Для увеличения напряжения"],c:1,e:"Защитное заземление является одной из мер электробезопасности."},
+ {id:5,q:"Что означает предупреждающий знак с молнией?",a:["Осторожно: скользкий пол","Опасность поражения электрическим током","Вход разрешён"],c:1,e:"Знак предупреждает об электрической опасности."}
+];
+let questions=[],idx=0,correct=0,answered=false,mode="exam",wrong=[],favorites=JSON.parse(localStorage.getItem("eb_fav")||"[]"),stats=JSON.parse(localStorage.getItem("eb_stats")||'{"answered":0,"correct":0}');
+const $=id=>document.getElementById(id);
+function view(id){["home","quiz","result","other"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function goHome(){view("home");updateHome();}
+function updateHome(){ $("home-count").textContent=stats.answered+" ответов";$("home-bar").style.width=(stats.answered?stats.correct/stats.answered*100:0)+"%";$("home-progress").textContent=stats.answered?`Правильных ответов: ${stats.correct} из ${stats.answered} (${Math.round(stats.correct/stats.answered*100)}%).`:"Начни с любого режима — результаты сохранятся на этом устройстве.";}
+function start(m,subset=null){mode=m;questions=(subset||demo).slice();if(m==="exam")questions=questions.slice(0,5);if(m==="marathon")questions=questions.slice();if(m==="errors")questions=wrong.length?wrong.slice():demo.slice(0,0);idx=0;correct=0;answered=false;$("mode-label").textContent=({exam:"Экзамен",tickets:"Билеты",marathon:"Марафон",errors:"Работа над ошибками"})[m]||"Тренировка";if(!questions.length){showOther("Работа над ошибками","Пока ошибок нет. Пройди несколько вопросов, и сюда попадут те, на которые ты ответил неправильно.");return;}view("quiz");renderQuestion();}
+function renderQuestion(){let q=questions[idx];answered=false;$("q-counter").textContent=`Вопрос ${idx+1} из ${questions.length}`;$("q-score").textContent="Верно: "+correct;$("q-bar").style.width=(idx/questions.length*100)+"%";$("q-text").textContent=q.q;$("feedback").textContent="";$("next-btn").disabled=true;$("next-btn").textContent="Проверить ответ";$("favorite-btn").textContent=favorites.includes(q.id)?"★ В избранном":"☆ В избранное";$("options").innerHTML="";q.a.forEach((v,i)=>{let b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>choose(i,b);$("options").appendChild(b);});}
+function choose(n,btn){if(answered)return;answered=true;let q=questions[idx],opts=[...$("options").children];opts.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");});if(n===q.c){correct++;$("feedback").textContent="Верно! "+q.e;}else{btn.classList.add("wrong");$("feedback").textContent="Неверно. Правильный ответ: "+q.a[q.c]+". "+q.e;wrong=[q,...wrong.filter(x=>x.id!==q.id)];}stats.answered++;if(n===q.c)stats.correct++;localStorage.setItem("eb_stats",JSON.stringify(stats));localStorage.setItem("eb_wrong",JSON.stringify(wrong));$("q-score").textContent="Верно: "+correct;$("next-btn").disabled=false;$("next-btn").textContent=idx===questions.length-1?"Завершить":"Следующий вопрос";}
+function nextQuestion(){if(!answered)return;if(idx<questions.length-1){idx++;renderQuestion();}else{view("result");$("result-score").textContent=correct+" / "+questions.length;$("result-text").textContent=`Правильных ответов: ${Math.round(correct/questions.length*100)}%.`;}}
+function toggleFavorite(){let id=questions[idx].id;if(favorites.includes(id))favorites=favorites.filter(x=>x!==id);else favorites.push(id);localStorage.setItem("eb_fav",JSON.stringify(favorites));$("favorite-btn").textContent=favorites.includes(id)?"★ В избранном":"☆ В избранное";}
+function showOther(label,html){$("other-label").textContent=label;$("other-content").innerHTML=html;view("other");}
+function showErrors(){wrong=JSON.parse(localStorage.getItem("eb_wrong")||"[]");start("errors",wrong);}
+function showFavorites(){let qs=demo.filter(q=>favorites.includes(q.id));showOther("Избранное",qs.length?qs.map(q=>`<div style="padding:12px 0;border-bottom:1px solid #e8edf1"><b>${q.q}</b><p class="muted">${q.a[q.c]}</p></div>`).join(""):"Пока нет избранных вопросов. Добавляй их звёздочкой во время тренировки.");}
+function showStats(){showOther("Статистика",`<div class="stat">${stats.answered}</div><p class="muted">Всего ответов</p><div class="stat">${stats.correct}</div><p class="muted">Правильных ответов</p><p class="muted">Точность: ${stats.answered?Math.round(stats.correct/stats.answered*100):0}%</p><button class="secondary" onclick="if(confirm('Сбросить статистику?')){stats={answered:0,correct:0};localStorage.setItem('eb_stats',JSON.stringify(stats));showStats();updateHome();}">Сбросить статистику</button>`);}
+updateHome();
+if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
+</script>
+</body></html>
